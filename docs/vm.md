@@ -27,3 +27,55 @@ ssh ubuntu@10.97.0.254
 
 `lsblk -d` показує sda - 20GB (основний диск) та sr0 - 54KB (rom диск потрібен для читання iso файлів)
 `lspci | grep -i virtio` нічого не показує через архітектуру гіпервізора Host Compute System, яка працює через низкорывневому api на системі хоста
+
+### Завдання з зірочкою
+Знімок і відкат: multipass stop devops, multipass snapshot devops --name clean, multipass
+start devops, зламайте щось безпечне (наприклад, видаліть ~/.bashrc ), знову multipass stop
+devops, multipass restore devops.clean — переконайтесь, що файл повернувся; опишіть у docs/
+vm.md.
+
+### Рішення до завдання з зірочкою
+1. Зупиняю VM
+
+```
+Name                    State             IPv4             Image               Zone
+devops                  Stopped           --               Ubuntu 26.04 LTS    zone1
+```
+
+2. Вивід multipass snapshot devops --name clean
+
+```
+Snapshot taken: devops.clean
+```
+
+3. Запуск VM (multipass start devops), видаляю копію vm.md яку я скопіював у /home/ubuntu/vm.md
+
+```
+ubuntu@devops:~$ ls
+devops2-cloud-init.yml  hillel-devops-practice  vm.md
+ubuntu@devops:~$ rm vm.md
+ubuntu@devops:~$ ls
+devops2-cloud-init.yml  hillel-devops-practice
+```
+
+4. Зупинка VM та відновлення з снапшоту
+
+```
+PS C:\WINDOWS\system32> multipass list
+Name                    State             IPv4             Image               Zone
+devops                  Stopped           --               Ubuntu 26.04 LTS    zone1
+
+PS C:\WINDOWS\system32> multipass restore devops.clean
+Do you want to take a snapshot of devops before discarding its current state? (Yes/no): Yes
+Snapshot taken: devops.snapshot2
+Snapshot restored: devops.clean
+```
+
+5. Перевірка відновлення
+
+```
+ubuntu@devops:~$ ls
+devops2-cloud-init.yml  hillel-devops-practice  vm.md
+```
+
+6. Відновлення відбулось як треба файл повернувся наповення ідентичне видаленому
