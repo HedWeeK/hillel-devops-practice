@@ -23,7 +23,8 @@
 
 ## Відомі пастки
 
-<!-- заповнюється по ходу курсу -->
+1. Після зміни файлу юніта (.service file) обов'язково потребує systemctl daemon-reload && systemctl restart *service*
+2. shop-status.service працює від користувача shop з групою shopdev, право запису має лише у /srv/shop/www та зберігає логи у journald (/var/log/journal/) 
 
 ## Git
 

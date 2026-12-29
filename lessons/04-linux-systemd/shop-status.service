@@ -13,6 +13,7 @@ Type=simple
 User=shop
 Group=shopdev
 Environment=SHOP_ROOT=/srv/shop/www
+ExecStartPre=+/bin/chmod 0755 /srv/shop
 ExecStart=/usr/local/bin/shop-status
 Restart=on-failure
 RestartSec=2s
